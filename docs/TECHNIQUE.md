@@ -49,6 +49,25 @@ Comment l'adaptation est construite, pour ceux qui veulent lire ou modifier le c
 - **Disquette :** les vrais fichiers sont cachés (attribut système) et seul `GO.BAS` (`10 RUN"CSWEEP"`) apparaît dans le CAT.
 - **Cassette (CDT) :** format standard du CPC à 2000 bauds, blocs de 2 Ko, avec 3 secondes de silence après chaque bloc, le temps que le moteur redémarre.
 
+## Cartouche GX4000
+- Fichier `.cpr` (RIFF « AMS! », un bloc `cbNN` de 16 Ko par page), fabriqué par `tools/mkcpr.py` :
+  - page 0 : le démarrage (`src/cartouche_gx4000.asm`) ;
+  - page 1 : la page de présentation brute ;
+  - pages 2 et 3 : le jeu, non compressé.
+- La console n'a pas de système, alors le démarrage règle tout :
+  - la ROM haute est coupée, le PPI et le son sont initialisés, les 16 registres du CRTC sont posés ;
+  - la palette MODE 0 de la page est mise en couleurs matérielles ;
+  - la page 1 est recopiée dans l'écran (ROM haute en &C000, lue dans la cartouche, écrite en mémoire vive) ;
+  - les pages 2 et 3 sont recopiées en &1000 ;
+  - la page reste affichée 4 secondes ou jusqu'à un bouton ;
+  - un petit relais en &BF00 coupe la ROM basse puis saute en &1000.
+- La version manettes (`tools/build_gx.py`) :
+  - lit les manettes 1 (ligne 9) et 2 (ligne 6) ;
+  - bouton 1 (bit 5) = valider ;
+  - bouton 2 (bit 4) = pause et générique ;
+  - les deux boutons ensemble = retour au menu ;
+  - le menu ne propose que les deux manettes, et la ligne d'un joueur les échange.
+
 ## Mémoire
 - Le code va de &1000 à &6806. Les sprites sont fabriqués au démarrage, juste après le code.
 - Il reste environ 11 Ko libres. Le jeu tient dans les 64 Ko du 464.

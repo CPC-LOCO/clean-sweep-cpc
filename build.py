@@ -6,6 +6,7 @@
 2. le compresse (tools/lzc.py) et calcule ou le charger pour le decompacter sur place en &1000
 3. assemble les chargeurs disquette et cassette avec cette adresse
 4. fabrique la disquette (.dsk) et la cassette (.cdt) dans release/
+5. fabrique la version GX4000 (manettes) et sa cartouche (.cpr) dans release/
 
 Il suffit de Python 3, aucun module supplementaire.
 """
@@ -85,4 +86,21 @@ run(os.path.join(TOOLS, 'mkcdt.py'), os.path.join(REL, NAME + '.cdt'), '2000',
     'CSWGAME.BIZ:%s:%s:0' % (biz, g))
 print('   release/%s.dsk' % NAME)
 print('   release/%s.cdt' % NAME)
+
+print('5. cartouche GX4000')
+gxa = os.path.join(BUILD, 'csweep_gx.asm')
+run(os.path.join(TOOLS, 'build_gx.py'), os.path.join(SRC, 'csweep.asm'), gxa)
+gxb = os.path.join(BUILD, 'csweep_gx.bin')
+asm(gxa, gxb)
+glen = len(open(gxb, 'rb').read())
+assert 16384 < glen <= 32768, 'le jeu doit tenir dans les pages 2 et 3'
+t = open(os.path.join(SRC, 'cartouche_gx4000.asm')).read()
+t = re.sub(r'^GLEN     equ \d+', 'GLEN     equ %d' % glen, t, flags=re.M)
+boot = os.path.join(BUILD, 'cartouche_gx4000.asm')
+open(boot, 'w').write(t)
+bootb = os.path.join(BUILD, 'cartouche_gx4000.bin')
+asm(boot, bootb)
+run(os.path.join(TOOLS, 'mkcpr.py'), os.path.join(REL, NAME + '(GX4000).cpr'),
+    bootb, os.path.join(SRC, 'data', 'CSWEEP.SCR'), gxb)
+print('   release/%s(GX4000).cpr' % NAME)
 print('termine')

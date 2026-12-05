@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Sweep CPC</title>
+<meta name="description" content="Clean Sweep (Vectrex, 1982) adapté sur Amstrad CPC 464, 6128 et GX4000 par RETROPOKE. Jeu gratuit : disquette, cassette et cartouche.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, une page de jeu rétro qui donne envie et va droit au téléchargement
+   IDEA la jaquette et le bord de l'écran d'un CPC, cadres magenta et cyan comme sur la page de présentation
+   PICTURE la page de présentation du jeu en grand, dans un écran de moniteur
+   COLOUR nuit #07061a, magenta #ff2bd6, cyan #22e5ff, jaune #ffe43a
+   TYPE Press Start 2P pour les titres et boutons, Chakra Petch pour le texte
+   LAYOUT écran à gauche et titre + boutons à droite sur ordinateur, empilés sur téléphone */
+:root{color-scheme:dark;--bg:#07061a;--bg2:#100d33;--ink:#eceaff;--dim:#b7b3e0;--mag:#ff2bd6;--cya:#22e5ff;--yel:#ffe43a;--line:#2a2560}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block;image-rendering:pixelated}
+a{color:var(--cya)}
+.px{font-family:"Press Start 2P",monospace;font-weight:400;line-height:1.35}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html[lang=fr] [lang=en],html[lang=en] [lang=fr]{display:none!important}
+h2{font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(16px,2.4vw,22px);line-height:1.4;color:var(--yel);margin:0 0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:2px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .logo{font-size:12px;color:var(--yel);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:16px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav .links a:hover{color:var(--cya)}
+.lang{display:flex;border:2px solid var(--mag)}
+.lang button{font:inherit;font-family:"Press Start 2P",monospace;font-size:10px;padding:10px 10px;min-height:40px;background:none;color:var(--ink);border:0;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--mag);color:#fff}
+.lang button:focus-visible,.dl:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media(max-width:600px){nav .links{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo px" href="#top">CLEAN SWEEP</a>
+    <div class="links">
+      <a href="#telecharger"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
+      <a href="#jeu"><span lang="fr">Le jeu</span><span lang="en">The game</span></a>
+      <a href="#commandes"><span lang="fr">Commandes</span><span lang="en">Controls</span></a>
+      <a href="#credits"><span lang="fr">Crédits</span><span lang="en">Credits</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button id="b-fr" type="button" aria-pressed="true">FR</button>
+      <button id="b-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{background:radial-gradient(120% 80% at 20% 0%,#24105a 0%,var(--bg) 60%);border-bottom:4px solid var(--mag)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.screen{background:#1b1a22;border-radius:18px;padding:clamp(12px,2vw,22px);box-shadow:0 0 0 3px #33313f,0 0 60px rgba(255,43,214,.25)}
+.screen img{width:100%;border-radius:6px;box-shadow:0 0 0 2px #000}
+.screen .badge{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:9px;color:#8f8ca8}
+.screen .led{width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b}
+.hero h1{font-size:clamp(28px,4.4vw,48px);color:var(--yel);margin:0 0 6px;text-shadow:4px 4px 0 #d01d1d,8px 8px 0 #1a2bd0}
+.hero .by{font-size:clamp(10px,1.2vw,12px);color:var(--cya);margin:0 0 18px}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);margin:0 0 22px;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{border:2px solid var(--line);padding:4px 10px;font-weight:600;font-size:15px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.dl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 16px;font-family:"Press Start 2P",monospace;font-size:11px;text-decoration:none;color:#07061a;background:var(--yel);border:0;box-shadow:4px 4px 0 var(--mag);transition:transform .12s,box-shadow .12s}
+.dl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--mag)}
+.dl.alt{background:var(--cya)}
+.free{margin:18px 0 0;font-size:15px;color:var(--dim)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="screen">
+      <img src="assets/presentation.png" width="640" height="400" alt="Page de présentation de Clean Sweep sur Amstrad CPC">
+      <div class="badge px"><span>AMSTRAD CPC</span><span class="led" aria-hidden="true"></span></div>
+    </div>
+    <div>
+      <h1 class="px">CLEAN SWEEP</h1>
+      <p class="by px">RETROPOKE · 2026</p>
+      <p class="lead" lang="fr">Le classique du Vectrex de 1982 débarque sur Amstrad CPC. Aspire les billets de la banque dévastée, vide ton sac au coffre… et à deux, le plus gros sac dévore l'autre&nbsp;!</p>
+      <p class="lead" lang="en">The 1982 Vectrex classic comes to the Amstrad CPC. Vacuum up the money scattered through the wrecked bank, empty your bag in the vault… and with two players, the bigger bag eats the other!</p>
+      <ul class="facts">
+        <li>CPC 464</li><li>CPC 6128</li><li>GX4000</li>
+        <li lang="fr">1 ou 2 joueurs</li><li lang="en">1 or 2 players</li>
+        <li lang="fr">5 langues</li><li lang="en">5 languages</li>
+      </ul>
+      <div class="cta">
+        <a class="dl" href="https://filedn.eu/lvMTwnb1wtuzhSFoPRPFA0m/clean_sweep/Clean%20Sweep%20(2026)(Retropoke)(M5).dsk"><span lang="fr">DISQUETTE</span><span lang="en">DISC</span></a>
+        <a class="dl" href="https://filedn.eu/lvMTwnb1wtuzhSFoPRPFA0m/clean_sweep/Clean%20Sweep%20(2026)(Retropoke)(M5).cdt"><span lang="fr">CASSETTE</span><span lang="en">TAPE</span></a>
+        <a class="dl alt" href="https://filedn.eu/lvMTwnb1wtuzhSFoPRPFA0m/clean_sweep/Clean%20Sweep%20(2026)(Retropoke)(M5)(GX4000).cpr"><span lang="fr">CARTOUCHE GX4000</span><span lang="en">GX4000 CARTRIDGE</span></a>
+      </div>
+      <p class="free" lang="fr">Jeu gratuit. Toute commercialisation est interdite.</p>
+      <p class="free" lang="en">Free game. Commercial use is forbidden.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.dls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg2);border:3px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px}
+.card.disk{border-top-color:var(--yel)}.card.tape{border-top-color:var(--mag)}.card.cart{border-top-color:var(--cya)}
+.card h3{margin:0;font-family:"Press Start 2P",monospace;font-weight:400;font-size:13px;line-height:1.5}
+.card .file{font-size:14px;color:var(--dim);overflow-wrap:anywhere;margin:0}
+.card .how{margin:0}
+.card code{font-family:"Press Start 2P",monospace;font-size:12px;color:var(--yel);background:#000;padding:4px 6px;white-space:nowrap}
+.card .dl{align-self:flex-start;margin-top:auto}
+.card ul{margin:0;padding-left:20px;color:var(--dim);font-size:15px}
+@media(max-width:860px){.dls{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="telecharger">
+  <div class="wrap">
+    <h2><span lang="fr">Télécharger</span><span lang="en">Download</span></h2>
+    <div class="dls">
+      <article class="card disk">
+        <h3 lang="fr">Disquette</h3><h3 lang="en">Disc</h3>
+        <p class="file">Clean Sweep (2026)(Retropoke)(M5).dsk · 190 Ko</p>
+        <p class="how"><span lang="fr">Tape</span><span lang="en">Type</span> <code>RUN"GO"</code></p>
+        <ul lang="fr"><li>CPC 464 avec lecteur DDI-1, CPC 6128</li><li>Chargement en quelques secondes</li></ul>
+        <ul lang="en"><li>CPC 464 with DDI-1 drive, CPC 6128</li><li>Loads in a few seconds</li></ul>
+        <a class="dl" href="https://filedn.eu/lvMTwnb1wtuzhSFoPRPFA0m/clean_sweep/Clean%20Sweep%20(2026)(Retropoke)(M5).dsk"><span lang="fr">TÉLÉCHARGER</span><span lang="en">DOWNLOAD</span></a>
+      </article>
+      <article class="card tape">
+        <h3>Cassette</h3>
+        <p class="file">Clean Sweep (2026)(Retropoke)(M5).cdt · 32 Ko</p>
+        <p class="how"><span lang="fr">Tape</span><span lang="en">Type</span> <code>RUN"</code> <span lang="fr">puis ENTRÉE</span><span lang="en">then ENTER</span></p>
+        <ul lang="fr"><li>Sur 6128 : <code>|TAPE</code> avant</li><li>Environ 3 min 20 de chargement</li></ul>
+        <ul lang="en"><li>On a 6128: <code>|TAPE</code> first</li><li>About 3 min 20 to load</li></ul>
+        <a class="dl" href="https://filedn.eu/lvMTwnb1wtuzhSFoPRPFA0m/clean_sweep/Clean%20Sweep%20(2026)(Retropoke)(M5).cdt"><span lang="fr">TÉLÉCHARGER</span><span lang="en">DOWNLOAD</span></a>
+      </article>
+      <article class="card cart">
+        <h3 lang="fr">Cartouche</h3><h3 lang="en">Cartridge</h3>
+        <p class="file">Clean Sweep (2026)(Retropoke)(M5)(GX4000).cpr · 64 Ko</p>
+        <p class="how" lang="fr">Démarre seule à l'allumage</p>
+        <p class="how" lang="en">Starts on its own at power-on</p>
+        <ul lang="fr"><li>GX4000, 464 Plus, 6128 Plus</li><li>Jouable aux deux manettes</li></ul>
+        <ul lang="en"><li>GX4000, 464 Plus, 6128 Plus</li><li>Played with the two pads</li></ul>
+        <a class="dl alt" href="https://filedn.eu/lvMTwnb1wtuzhSFoPRPFA0m/clean_sweep/Clean%20Sweep%20(2026)(Retropoke)(M5)(GX4000).cpr"><span lang="fr">TÉLÉCHARGER</span><span lang="en">DOWNLOAD</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.game{background:var(--bg2);border-block:4px solid var(--cya)}
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.game p{margin:0 0 14px}
+.feat{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.feat li{padding-left:28px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--mag);box-shadow:3px 3px 0 var(--cya)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shots figure{margin:0;background:#000;border:3px solid var(--line)}
+.shots figcaption{font-size:14px;color:var(--dim);padding:8px 10px}
+@media(max-width:860px){.game .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band game" id="jeu">
+  <div class="wrap">
+    <div>
+      <h2><span lang="fr">Le jeu</span><span lang="en">The game</span></h2>
+      <div lang="fr">
+        <p>Des braqueurs ont fait sauter ta banque&nbsp;: les billets sont éparpillés dans tous les couloirs. Aux commandes de ton aspirateur, ramasse l'argent et va vider ton sac au coffre, au centre, avant qu'il ne soit plein.</p>
+        <p>Les quatre portes des coins rendent l'aspirateur surpuissant pendant quelques secondes&nbsp;: c'est le moment d'aspirer les braqueurs eux-mêmes.</p>
+        <ul class="feat">
+          <li>Fidèle au jeu Vectrex de 1982&nbsp;: même labyrinthe, mêmes règles, musiques et bruitages d'origine.</li>
+          <li>Graphismes en sprites, 50 images par seconde.</li>
+          <li>Avec ou sans plastron, la feuille colorée que l'on posait sur l'écran du Vectrex.</li>
+          <li>Duel à deux joueurs simultanés, de 1 à 9 rounds&nbsp;: le plus gros sac mange l'autre et lui prend son argent.</li>
+          <li>Français, anglais, espagnol, italien et allemand.</li>
+          <li>Tient dans les 64 Ko du CPC 464.</li>
+        </ul>
+      </div>
+      <div lang="en">
+        <p>Robbers blew up your bank and the money is scattered through every corridor. Drive your vacuum cleaner, pick up the bills and empty your bag into the vault in the centre before it gets full.</p>
+        <p>The four corner doors supercharge your vacuum for a few seconds: time to suck up the robbers themselves.</p>
+        <ul class="feat">
+          <li>Faithful to the 1982 Vectrex game: same maze, same rules, original music and sound effects.</li>
+          <li>Sprite graphics at 50 frames per second.</li>
+          <li>With or without the overlay, the coloured sheet placed on the Vectrex screen.</li>
+          <li>Two simultaneous players duel over 1 to 9 rounds: the bigger bag eats the other and takes its money.</li>
+          <li>French, English, Spanish, Italian and German.</li>
+          <li>Fits in the 64 KB of the CPC 464.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="assets/menu.png" width="512" height="512" alt="Menu"><figcaption><span lang="fr">Le menu</span><span lang="en">The menu</span></figcaption></figure>
+      <figure><img src="assets/jeu.png" width="512" height="512" alt="Partie à 2 joueurs"><figcaption><span lang="fr">Duel à deux, avec plastron</span><span lang="en">Two-player duel, with overlay</span></figcaption></figure>
+      <figure><img src="assets/generique.png" width="512" height="512" alt="Générique"><figcaption><span lang="fr">Le générique</span><span lang="en">The credits</span></figcaption></figure>
+      <figure><img src="assets/menu_gx.png" width="512" height="512" alt="Menu GX4000"><figcaption><span lang="fr">Le menu sur GX4000</span><span lang="en">The GX4000 menu</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tbl{background:var(--bg2);border:3px solid var(--line);padding:18px 20px}
+.tbl h3{margin:0 0 12px;font-family:"Press Start 2P",monospace;font-weight:400;font-size:12px;color:var(--cya)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{font-weight:700;color:var(--yel)}
+.note{margin:14px 0 0;color:var(--dim);font-size:15px}
+@media(max-width:860px){.ctrl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="commandes">
+  <div class="wrap">
+    <h2><span lang="fr">Commandes</span><span lang="en">Controls</span></h2>
+    <div class="ctrl">
+      <div class="tbl">
+        <h3>CPC 464 / 6128</h3>
+        <table lang="fr">
+          <tr><td>Se déplacer</td><td>ZQSD, flèches, joystick 1 ou 2</td></tr>
+          <tr><td>Valider</td><td>ESPACE ou FIRE</td></tr>
+          <tr><td>Pause</td><td>P</td></tr>
+          <tr><td>Retour au menu</td><td>ESC pendant la pause</td></tr>
+          <tr><td>Générique</td><td>C dans le menu</td></tr>
+        </table>
+        <table lang="en">
+          <tr><td>Move</td><td>WASD, arrows, joystick 1 or 2</td></tr>
+          <tr><td>Select</td><td>SPACE or FIRE</td></tr>
+          <tr><td>Pause</td><td>P</td></tr>
+          <tr><td>Back to menu</td><td>ESC while paused</td></tr>
+          <tr><td>Credits</td><td>C in the menu</td></tr>
+        </table>
+      </div>
+      <div class="tbl">
+        <h3>GX4000</h3>
+        <table lang="fr">
+          <tr><td>Se déplacer</td><td>Croix de la manette</td></tr>
+          <tr><td>Valider</td><td>Bouton 1</td></tr>
+          <tr><td>Pause</td><td>Bouton 2</td></tr>
+          <tr><td>Retour au menu</td><td>Boutons 1 + 2</td></tr>
+          <tr><td>Générique</td><td>Bouton 2 dans le menu</td></tr>
+        </table>
+        <table lang="en">
+          <tr><td>Move</td><td>Pad direction</td></tr>
+          <tr><td>Select</td><td>Button 1</td></tr>
+          <tr><td>Pause</td><td>Button 2</td></tr>
+          <tr><td>Back to menu</td><td>Buttons 1 + 2</td></tr>
+          <tr><td>Credits</td><td>Button 2 in the menu</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note" lang="fr">À deux joueurs, chacun choisit sa commande dans le menu. Sur la ligne « 2 JOUEURS », gauche et droite règlent le nombre de rounds.</p>
+    <p class="note" lang="en">With two players, each one picks a control in the menu. On the “2 PLAYERS” line, left and right set the number of rounds.</p>
+  </div>
+</section>
+
+<style>
+.cred{background:linear-gradient(180deg,var(--bg) 0%,#14082e 100%);border-top:4px solid var(--mag)}
+.cred .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cred p{margin:0 0 14px}
+.motto{font-family:"Press Start 2P",monospace;font-size:clamp(12px,1.4vw,14px);line-height:1.7;color:var(--yel);margin:18px 0 0}
+.gh{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 16px;border:3px solid var(--cya);color:var(--ink);text-decoration:none;font-weight:700}
+.gh:hover{background:var(--cya);color:#07061a}
+@media(max-width:860px){.cred .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cred" id="credits">
+  <div class="wrap">
+    <div>
+      <h2><span lang="fr">Crédits</span><span lang="en">Credits</span></h2>
+      <div lang="fr">
+        <p><strong>Réalisation et adaptation&nbsp;:</strong> Philippe MOULIN — RETROPOKE, avec la précieuse collaboration de l'intelligence artificielle, Claude AI et ChatGPT.</p>
+        <p>Un grand merci aux créateurs du jeu original, <em>Clean Sweep</em> (GCE, 1982), sans qui cette aventure n'aurait jamais existé.</p>
+        <p>Ce programme est entièrement gratuit. Toute commercialisation de cette adaptation est interdite. Le jeu d'origine n'est pas dans le domaine public&nbsp;: Smith Engineering autorise la libre diffusion des jeux Vectrex à des fins non commerciales, et cette adaptation respecte ce cadre.</p>
+        <p class="motto">La passion se partage, elle ne se vend pas&nbsp;!</p>
+      </div>
+      <div lang="en">
+        <p><strong>Programming and adaptation:</strong> Philippe MOULIN — RETROPOKE, with the precious help of artificial intelligence, Claude AI and ChatGPT.</p>
+        <p>A big thank you to the creators of the original game, <em>Clean Sweep</em> (GCE, 1982), without whom this adventure would never have existed.</p>
+        <p>This program is completely free. Any sale of this adaptation is forbidden. The original game is not public domain: Smith Engineering allows the free, non-commercial distribution of Vectrex games, and this adaptation stays within that permission.</p>
+        <p class="motto">Passion is meant to be shared, not sold!</p>
+      </div>
+    </div>
+    <div>
+      <h2><span lang="fr">Sources</span><span lang="en">Source code</span></h2>
+      <p lang="fr">Tout le code Z80, les outils et les notes techniques sont sur GitHub, sous licence Creative Commons BY-NC-SA 4.0.</p>
+      <p lang="en">All the Z80 code, tools and technical notes are on GitHub, under the Creative Commons BY-NC-SA 4.0 licence.</p>
+      <a class="gh" href="https://github.com/CPC-LOCO/clean-sweep-cpc">github.com/CPC-LOCO/clean-sweep-cpc</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:2px solid var(--line);padding:22px max(5vw,16px);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Clean Sweep CPC · RETROPOKE 2026</span>
+    <span lang="fr">Clean Sweep © 1982 GCE pour la Vectrex</span>
+    <span lang="en">Clean Sweep © 1982 GCE for the Vectrex</span>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const bfr = document.getElementById('b-fr'), ben = document.getElementById('b-en');
+  const set = l => {
+    root.lang = l;
+    bfr.setAttribute('aria-pressed', l === 'fr');
+    ben.setAttribute('aria-pressed', l === 'en');
+    try { localStorage.setItem('cs-lang', l); } catch (e) {}
+  };
+  let start = 'fr';
+  try { start = localStorage.getItem('cs-lang') || ((navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en'); } catch (e) {}
+  set(start);
+  bfr.addEventListener('click', () => set('fr'));
+  ben.addEventListener('click', () => set('en'));
+}
+</script>
+</body>
+</html>
